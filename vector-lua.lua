@@ -107,14 +107,15 @@ function vector:reserve(newcap)
 
 	-- so self.capacity < newcap
 	local newv = self.typeArr(newcap)
-	assert.le(self.size, self.capacity)
+--DEBUG:assert.le(self.size, self.capacity)
 	if self.v then ffi.copy(newv, self.v, self:getNumBytes()) end
 	self.v = newv
 	self.capacity = newcap
 end
 
 function vector:resize(newsize)
-	newsize = assert(tonumber(newsize))
+	newsize = tonumber(newsize)
+--DEBUG:assert(newsize)
 	self:reserve(newsize)
 	self.size = newsize
 end
@@ -140,7 +141,7 @@ end
 
 -- returns a ptr to the last element
 function vector:back()
-	assert.gt(self.size, 0)
+--DEBUG:assert.gt(self.size, 0)
 	return self.v + self.size - 1
 end
 
